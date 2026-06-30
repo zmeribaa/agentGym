@@ -1,0 +1,30 @@
+# Secrets — never commit the real key
+.env
+
+# Local-only working files (not for the public repo)
+TALK_TRACK.md
+scripts/verify_requirements.py
+push_to_github.sh
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+build/
+dist/
+
+# Rust
+rust_core/target/
+
+# Node / frontend build
+node_modules/
+dashboard/dist/
+
+# Runtime artifacts (trajectories + curriculum state are generated on run)
+logs/
+
+# OS / editor
+.DS_Store
+*.swp

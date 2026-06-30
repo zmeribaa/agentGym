@@ -1,0 +1,23 @@
+# Core framework
+gymnasium==0.29.1
+numpy==1.26.4
+pyyaml==6.0.1
+pydantic==2.12.5
+
+# Sandboxed terminal env
+docker==7.1.0
+
+# LLM agent
+anthropic>=0.40.0
+
+# API + dashboard backend
+fastapi==0.111.0
+uvicorn==0.29.0
+sse-starlette==2.1.0
+
+# Tests
+pytest>=8.0.0
+
+# Rust core (build): `pip install maturin && (cd rust_core && maturin develop --release)`
+# or install the prebuilt wheel under rust_core/target/wheels/.
+maturin>=1.0,<2.0

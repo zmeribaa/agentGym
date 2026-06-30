@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentgym"
+version = "0.2.0"
+description = "A modular, reproducible RL environment framework spanning sandboxed and high-throughput envs."
+requires-python = ">=3.11"
+dependencies = [
+    "gymnasium==0.29.1",
+    "numpy==1.26.4",
+    "pyyaml==6.0.1",
+    "pydantic>=2.0",
+    "docker>=7.0",
+]
+
+[project.optional-dependencies]
+agent = ["anthropic>=0.40.0"]
+api = ["fastapi>=0.111.0", "uvicorn>=0.29.0", "sse-starlette>=2.1.0"]
+dev = ["pytest>=8.0.0", "maturin>=1.0,<2.0"]
+
+[project.scripts]
+agentgym = "run_agent:main"
+
+[tool.setuptools.packages.find]
+include = ["agentgym*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
