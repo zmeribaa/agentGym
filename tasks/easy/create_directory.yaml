@@ -1,0 +1,12 @@
+# tasks/easy/create_directory.yaml
+name: create_directory
+difficulty: easy
+description: >
+  Create a directory called projects inside the workspace,
+  then create an empty file called README.md inside it.
+max_steps: 10
+success_reward: 1.0
+step_penalty: -0.05
+setup: ""
+grader: |
+  [ -d projects ] && [ -f projects/README.md ]

@@ -1,0 +1,12 @@
+# tasks/hello_world.yaml
+name: hello_world
+description: >
+  Create a file called output.txt in the current directory
+  that contains exactly the text: Hello, World!
+max_steps: 10
+success_reward: 1.0
+step_penalty: -0.05
+setup: ""  # nothing to set up, clean workspace
+grader: |
+  # Check file exists and contains exactly the right text
+  [ -f output.txt ] && [ "$(cat output.txt)" = "Hello, World!" ]

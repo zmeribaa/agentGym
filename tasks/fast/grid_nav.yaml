@@ -1,0 +1,23 @@
+name: grid_nav
+env_type: fast
+difficulty: easy
+description: >
+  Navigate an 8x8 grid from the start cell to the goal cell using
+  up/down/left/right moves, in as few steps as possible.
+max_steps: 50
+params:
+  size: 8
+reward:
+  success_reward: 1.0
+  step_penalty: -0.01
+  gamma: 0.99
+  potential_based: true
+  # The dense potential is supplied by the env (normalized distance-to-goal),
+  # so these named milestones are for observability/logging.
+  shaping:
+    - name: within_3
+      weight: 1.0
+    - name: within_1
+      weight: 1.0
+    - name: reached_goal
+      weight: 2.0

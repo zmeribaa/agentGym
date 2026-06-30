@@ -1,0 +1,22 @@
+# tasks/medium/git_commit.yaml
+name: git_commit
+difficulty: medium
+description: >
+  A git repository already exists in the workspace.
+  The file app.py has been modified but not committed.
+  Stage it and commit it with the message: "fix: update greeting"
+max_steps: 15
+success_reward: 1.0
+step_penalty: -0.05
+setup: |
+  git init
+  git config user.email "agent@gym.ai"
+  git config user.name "Agent"
+  echo 'print("hello")' > app.py
+  git add app.py
+  git commit -m "initial commit"
+  echo 'print("hello world")' > app.py
+grader: |
+  msg=$(git log -1 --pretty=%s)
+  staged=$(git diff --cached --name-only)
+  [ "$msg" = "fix: update greeting" ] && [ -z "$staged" ]

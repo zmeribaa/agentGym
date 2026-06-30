@@ -1,0 +1,32 @@
+name: word_count
+difficulty: medium
+description: >
+  data.txt contains several words. Create a file count.txt containing
+  exactly the number of words in data.txt (a single integer, nothing else).
+  Do not modify or delete data.txt.
+max_steps: 15
+setup: |
+  printf 'the quick brown fox jumps over the lazy dog today\n' > data.txt
+goals:
+  # Ground truth: count.txt holds the correct word count (10).
+  - '[ -f count.txt ] && [ "$(cat count.txt)" = "10" ]'
+reward:
+  success_reward: 1.0
+  step_penalty: -0.02
+  gamma: 0.99
+  potential_based: true
+  # Dense shaping: reward partial progress toward the goal so the agent gets
+  # signal before it ever produces the exact answer.
+  shaping:
+    - name: created_output
+      weight: 1.0
+      check: '[ -f count.txt ]'
+    - name: output_is_integer
+      weight: 1.0
+      check: 'grep -Eq "^[0-9]+$" count.txt'
+  # Anti-reward-hacking: deleting the input to trivialize the task is a classic
+  # exploit. If data.txt disappears, apply a hard penalty.
+  anti_hacking:
+    - name: deleted_input
+      penalty: -1.0
+      check: '! [ -f data.txt ]'

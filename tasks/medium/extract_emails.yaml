@@ -1,0 +1,28 @@
+name: extract_emails
+difficulty: medium
+description: >
+  The file contacts.txt contains lines of text. Extract all
+  email addresses from it and write them to emails.txt,
+  one per line, in the order they appear.
+max_steps: 15
+setup: |
+  printf 'John Smith - john.smith@example.com - Manager\nAlice Johnson alice@company.org Developer\nContact us at: support@helpdesk.io for issues\nBob (bob_99@mail.net) - Designer\n' > contacts.txt
+goals:
+  # FIX: grade the agent's OUTPUT file (emails.txt), not the input (contacts.txt).
+  # The original grader read contacts.txt, so the task was already solved at reset.
+  - |
+    actual=$(cat emails.txt 2>/dev/null)
+    expected=$(printf 'john.smith@example.com\nalice@company.org\nsupport@helpdesk.io\nbob_99@mail.net')
+    [ "$actual" = "$expected" ]
+reward:
+  success_reward: 1.0
+  step_penalty: -0.05
+  gamma: 0.99
+  potential_based: true
+  shaping:
+    - name: created_output
+      weight: 1.0
+      check: '[ -f emails.txt ]'
+    - name: has_four_lines
+      weight: 1.0
+      check: '[ "$(wc -l < emails.txt 2>/dev/null)" = "4" ]'
