@@ -1,0 +1,12 @@
+[build-system]
+requires = ["maturin>=1.0,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "agentgym_rust"
+requires-python = ">=3.11"
+description = "Vectorized in-process RL environment core for agentgym."
+
+[tool.maturin]
+# The compiled module is importable as `agentgym_rust`.
+module-name = "agentgym_rust"

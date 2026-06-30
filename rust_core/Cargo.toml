@@ -1,0 +1,18 @@
+[package]
+name = "agentgym_rust"
+version = "0.1.0"
+edition = "2021"
+description = "Vectorized in-process RL environment core for agentgym (Rust hot-loop)."
+
+[lib]
+name = "agentgym_rust"
+# cdylib => a shared library Python can import via the PyO3 extension-module ABI.
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.23", features = ["extension-module"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
