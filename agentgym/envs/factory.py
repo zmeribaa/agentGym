@@ -45,6 +45,7 @@ def _bootstrap():
     for module in (
         "agentgym.envs.fast.fast_env",
         "agentgym.envs.terminal.terminal_env",
+        "agentgym.envs.browser.browser_env",
     ):
         try:
             __import__(module)

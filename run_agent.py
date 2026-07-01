@@ -35,9 +35,9 @@ def build_agent(task, kind: str, cmds: list[str]):
     if kind == "claude":
         if not os.environ.get("ANTHROPIC_API_KEY"):
             sys.exit("ANTHROPIC_API_KEY not set — required for the Claude agent.")
-        from agentgym.agents.claude_agent import ClaudeAgent
+        from agentgym.agents.claude_agent import ClaudeAgent, system_prompt_for
 
-        return ClaudeAgent()
+        return ClaudeAgent(system=system_prompt_for(task.env_type))
     raise SystemExit(f"unknown agent kind: {kind}")
 
 

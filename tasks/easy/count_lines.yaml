@@ -9,6 +9,9 @@ max_steps: 10
 success_reward: 1.0
 step_penalty: -0.05
 setup: |
-  printf "apple\nbanana\ncherry\ndate\nelderberry" > data.txt
+  # Trailing newline so the 5 lines are newline-terminated and `wc -l` == 5.
+  # (Without it the file has 4 newlines, wc -l returns 4, and the task becomes
+  # an ambiguous trap — which is exactly why it was never solved.)
+  printf "apple\nbanana\ncherry\ndate\nelderberry\n" > data.txt
 grader: |
   [ -f result.txt ] && [ "$(cat result.txt | tr -d '[:space:]')" = "5" ]

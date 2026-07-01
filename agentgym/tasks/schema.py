@@ -15,7 +15,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 Difficulty = Literal["easy", "medium", "hard"]
-EnvType = Literal["terminal", "fast"]
+EnvType = Literal["terminal", "fast", "browser"]
 
 
 class ShapingTerm(BaseModel):

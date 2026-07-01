@@ -1,0 +1,22 @@
+name: signup_form
+env_type: browser
+difficulty: medium
+description: >
+  Fill in the sign-up form: enter the email "a@b.com" in the Email field,
+  tick the "Agree to terms" checkbox, then click Submit.
+max_steps: 10
+params:
+  page_title: "Sign-up"
+  widgets:
+    - {id: email,  type: textfield, label: "Email", value: ""}
+    - {id: agree,  type: checkbox,  label: "Agree to terms", checked: false}
+    - {id: submit, type: button,    label: "Submit"}
+  goal:
+    fields: {email: "a@b.com"}
+    checked: [agree]
+    submit: submit
+reward:
+  success_reward: 1.0
+  step_penalty: -0.02
+  gamma: 0.99
+  potential_based: true

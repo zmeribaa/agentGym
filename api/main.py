@@ -55,9 +55,10 @@ def _task_summary(t) -> dict:
 def _make_agent(task):
     if task.env_type == "fast":
         return FunctionAgent(greedy_grid_policy)
-    from agentgym.agents.claude_agent import ClaudeAgent  # imported lazily (needs SDK/key)
+    # terminal + browser are both text-action LLM tasks; pick the matching prompt.
+    from agentgym.agents.claude_agent import ClaudeAgent, system_prompt_for  # lazy (needs SDK/key)
 
-    return ClaudeAgent()
+    return ClaudeAgent(system=system_prompt_for(task.env_type))
 
 
 @app.get("/tasks")

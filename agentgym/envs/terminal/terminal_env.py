@@ -108,6 +108,10 @@ class TerminalEnv(Environment):
         )
 
     def _observe(self, action_info: dict | None = None):
+        # The FIRST observation (episode start) must state the task, or an LLM
+        # agent has no idea what to do. Subsequent steps show command output.
+        if self.current_step == 0:
+            return f"TASK: {self.task.description.strip()}\n\n$ "
         body = self._last_output.strip() if self._last_output.strip() else "(no output)"
         return f"{body}\n$ "
 
